@@ -126,13 +126,13 @@ function Gauge() {
         );
       })}
       <path d={arc(0, 100)} fill="none" stroke={PAPER} strokeOpacity="0.1" strokeWidth="18" />
-      <path d={arc(0, 50)} fill="none" stroke={BLUE} strokeWidth="18" />
-      <path data-gauge d={arc(0, 82)} fill="none" stroke={PINK} strokeWidth="18" pathLength="1" strokeDasharray="1 1" />
+      <path d={arc(0, 40)} fill="none" stroke={BLUE} strokeWidth="18" />
+      <path data-gauge d={arc(0, 92)} fill="none" stroke={PINK} strokeWidth="18" pathLength="1" strokeDasharray="1 1" />
       <text x="200" y="262" textAnchor="middle" fill={PAPER} fontSize="96" style={{ ...font, fontWeight: 800, fontVariationSettings: '"wdth" 72' }}>
-        80+
+        90+
       </text>
       <text x="200" y="300" textAnchor="middle" fill={PAPER} fillOpacity="0.6" fontSize="12" style={font}>
-        PERFORMANCE · WAS 50
+        PERFORMANCE · WAS 40
       </text>
       <g fontSize="11" fill={PAPER} fillOpacity="0.6" style={font}>
         {["WebP", "Lazy load", "Code split", "Defer 3P", "CLS"].map((t, i) => (
@@ -187,6 +187,63 @@ function Tiles() {
   );
 }
 
+// Echo: a phone recording a call, with the conversation turning into a transcript.
+const WAVE = [10, 18, 30, 22, 40, 28, 16, 34, 46, 30, 20, 38, 26, 14, 24, 12];
+const LINES = [
+  { me: false, text: "Kitchen first, please." },
+  { me: true, text: "Sure — any colours?" },
+  { me: false, text: "Something warm, wood." },
+  { me: true, text: "Noted for the designer." },
+];
+
+function Phone() {
+  return (
+    <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" className="size-full">
+      <rect width="400" height="500" fill={BLUE} />
+      {[60, 120, 180].map((r) => (
+        <circle key={r} cx="200" cy="250" r={r + 90} fill="none" stroke={PAPER} strokeOpacity="0.08" strokeWidth="2" />
+      ))}
+      <rect x="110" y="36" width="180" height="428" rx="32" fill={INK} />
+      <rect x="122" y="54" width="156" height="392" rx="22" fill={PAPER} />
+      <rect x="176" y="62" width="48" height="8" rx="4" fill={INK} />
+
+      <g style={font} fontSize="10">
+        <rect x="134" y="84" width="58" height="20" rx="10" fill={PINK} />
+        <circle cx="146" cy="94" r="4" fill={INK} />
+        <text x="155" y="98" fill={INK}>
+          REC
+        </text>
+        <text x="266" y="98" textAnchor="end" fill={INK} fillOpacity="0.6">
+          02:14
+        </text>
+      </g>
+
+      <g transform="translate(140 150)">
+        {WAVE.map((h, i) => (
+          <rect key={i} data-wave x={i * 8} y={-h / 2} width="5" height={h} rx="2.5" fill={INK} />
+        ))}
+      </g>
+
+      <text x="134" y="200" style={font} fontSize="10" fill={INK} fillOpacity="0.55">
+        TRANSCRIPT
+      </text>
+      {LINES.map((l, i) => {
+        const w = l.text.length * 5.2 + 18;
+        const x = l.me ? 266 - w : 134;
+        const y = 212 + i * 46;
+        return (
+          <g key={i} style={font} fontSize="9.5">
+            <rect x={rd(x)} y={y} width={rd(w)} height="30" rx="12" fill={l.me ? BLUE : "#e4ded3"} />
+            <text x={rd(x + 9)} y={y + 19} fill={l.me ? PAPER : INK}>
+              {l.text}
+            </text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
 export function ProjectVisual({ visual }: { visual: Project["visual"] }) {
   switch (visual) {
     case "orbit":
@@ -197,5 +254,7 @@ export function ProjectVisual({ visual }: { visual: Project["visual"] }) {
       return <Gauge />;
     case "tiles":
       return <Tiles />;
+    case "phone":
+      return <Phone />;
   }
 }

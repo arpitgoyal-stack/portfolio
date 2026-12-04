@@ -73,7 +73,7 @@ export function Preloader() {
       {/* Panels peel away top-first, so the colour layers flash past underneath. */}
       <div data-pl-layer className="absolute inset-0 z-30 flex flex-col justify-between bg-bg px-gutter py-6">
         <div className="eyebrow flex justify-between text-fg-soft">
-          <span>Portfolio of a frontend developer</span>
+          <span>Portfolio of a software developer</span>
           <span>Agra, India</span>
         </div>
 

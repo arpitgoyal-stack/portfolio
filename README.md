@@ -1,6 +1,6 @@
 # Arpit Goyal — Portfolio
 
-Personal portfolio of Arpit Goyal, frontend developer at HomeLane.
+Personal portfolio of Arpit Goyal, software developer at HomeLane.
 
 Built with **Next.js**, **GSAP** (ScrollTrigger + SplitText) for animation, **Lenis** for smooth scrolling, and a few **Magic UI** components (Marquee, NumberTicker, Highlighter, ScrollProgress). Styled with Tailwind CSS.
 

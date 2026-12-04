@@ -72,31 +72,9 @@ function FormDemo() {
   );
 }
 
-// TextToHand's demo: a few lines in a handwriting face on ruled paper.
-function Handwriting() {
-  return (
-    <div
-      className="flex h-full flex-col justify-center bg-fg p-6"
-      style={{
-        backgroundImage: "repeating-linear-gradient(to bottom, transparent 0 39px, rgb(0 123 167 / 0.25) 39px 40px)",
-        backgroundPosition: "0 14px",
-      }}
-    >
-      <p className="text-[clamp(1.6rem,2.4vw,2.2rem)] leading-[40px] text-[#0a3d8f]" style={{ fontFamily: "var(--font-hand)" }}>
-        Dear diary,
-        <br />
-        built it, shipped it,
-        <br />
-        people <span className="text-pink">actually</span> use it.
-      </p>
-    </div>
-  );
-}
-
 const demos: Record<SideProject["demo"], () => React.JSX.Element> = {
   vitals: VitalsDemo,
   form: FormDemo,
-  hand: Handwriting,
 };
 
 export function SideProjects() {
@@ -108,7 +86,7 @@ export function SideProjects() {
       const st = { trigger: "[data-side-grid]", start: "top 80%" };
       gsap.from("[data-side-card]", {
         y: 100,
-        rotate: (i) => (i - 1) * 4,
+        rotate: (i) => (i ? 4 : -4),
         autoAlpha: 0,
         stagger: 0.15,
         duration: 1.3,
@@ -129,12 +107,12 @@ export function SideProjects() {
         label="After hours"
         title={
           <>
-            Three side projects. <span className="text-blue">All live.</span>
+            Two side projects. <span className="text-blue">Both live.</span>
           </>
         }
       />
 
-      <div data-side-grid className="px-gutter mt-12 grid gap-5 md:mt-16 md:grid-cols-2 lg:grid-cols-3">
+      <div data-side-grid className="px-gutter mt-12 grid gap-5 md:mt-16 md:grid-cols-2">
         {sideProjects.map((p, i) => {
           const Demo = demos[p.demo];
           return (
@@ -145,9 +123,7 @@ export function SideProjects() {
               rel="noreferrer"
               data-side-card
               data-cursor="Visit"
-              className={`group @container flex flex-col overflow-hidden rounded-3xl bg-bg-raised ${
-                i === sideProjects.length - 1 ? "md:col-span-2 lg:col-span-1" : ""
-              }`}
+              className="group @container flex flex-col overflow-hidden rounded-3xl bg-bg-raised"
             >
               <div className="relative h-[210px] overflow-hidden md:h-[240px]">
                 <div className="h-full transition-transform duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:scale-[1.04]">

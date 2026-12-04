@@ -26,7 +26,11 @@ export function Work() {
         if (spin) gsap.fromTo(spin, { rotate: -25 }, { rotate: 25, ease: "none", svgOrigin: "200 250", scrollTrigger: st({ scrub: true, start: "left right", end: "right left" }) });
 
         const gauge = panel.querySelector("[data-gauge]");
-        if (gauge) gsap.fromTo(gauge, { strokeDashoffset: 1 - 50 / 82 }, { strokeDashoffset: 0, duration: 2, ease: "power2.inOut", scrollTrigger: st({ start: "left 60%" }) });
+        if (gauge) gsap.fromTo(gauge, { strokeDashoffset: 1 - 40 / 92 }, { strokeDashoffset: 0, duration: 2, ease: "power2.inOut", scrollTrigger: st({ start: "left 60%" }) });
+
+        // Echo's waveform keeps "listening".
+        const waves = panel.querySelectorAll("[data-wave]");
+        if (waves.length) gsap.fromTo(waves, { scaleY: 0.35 }, { scaleY: 1, transformOrigin: "50% 50%", duration: 0.45, ease: "sine.inOut", stagger: { each: 0.06, repeat: -1, yoyo: true } });
 
         const tiles = panel.querySelectorAll("[data-tile]");
         if (tiles.length) gsap.from(tiles, { autoAlpha: 0, scale: 0.6, transformOrigin: "50% 50%", stagger: { each: 0.015, from: "random" }, duration: 0.6, scrollTrigger: st({ start: "left 70%" }) });
@@ -104,7 +108,7 @@ export function Work() {
         label="Selected work"
         title={
           <>
-            Four products. One job: <span className="text-pink">get a yes.</span>
+            Five products. One job: <span className="text-pink">get a yes.</span>
           </>
         }
       />
@@ -173,8 +177,8 @@ export function Work() {
 
           <aside className="flex flex-col justify-center gap-6 rounded-3xl bg-pink p-8 text-bg min-[900px]:h-[74svh] min-[900px]:w-[34vw]">
             <p className="eyebrow font-semibold">That&apos;s the highlights.</p>
-            <p className="display text-[clamp(2.5rem,4.2vw,4.5rem)]">
-              Lead forms, 8+ pages, fixes shipped inside a day — the rest is in the résumé.
+            <p className="display text-[clamp(2.25rem,3.4vw,4rem)]">
+              Lead funnels, payment flows, an Android app — the rest is in the résumé.
             </p>
             <a
               href={profile.resume}

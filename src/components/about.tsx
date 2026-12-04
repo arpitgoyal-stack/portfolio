@@ -143,7 +143,7 @@ export function About() {
 
         <div className="md:col-span-7 md:pt-24">
           <p className="text-[clamp(1.5rem,2.7vw,2.6rem)] font-medium leading-[1.3] tracking-[-0.01em]">
-            I&apos;m a frontend developer at{" "}
+            I&apos;m a software developer at{" "}
             <Highlighter action="highlight" color="#007ba7" isView animationDuration={900}>
               HomeLane
             </Highlighter>
