@@ -1,11 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Kalam } from "next/font/google";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import "./globals.css";
 
-// One variable family does both jobs: condensed heavy caps for headlines
-// (via the wdth axis) and regular width for everything else.
-const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"] });
+// Handwriting for the paper UI (header notes, loader). The 3D boards load their own font files.
+const kalam = Kalam({ variable: "--font-hand", subsets: ["latin"], weight: ["400", "700"] });
 
 export const metadata: Metadata = {
   title: "Arpit Goyal — Software Developer",
@@ -19,12 +18,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: "#efe6d6",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${archivo.variable}`}>
+    <html lang="en" className={kalam.variable}>
       <body>
         <SmoothScroll>{children}</SmoothScroll>
       </body>

@@ -1,172 +1,62 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 @import "lenis/dist/lenis.css";
 
-@theme inline {
-  --color-bg: var(--bg);
-  --color-bg-raised: var(--bg-raised);
-  --color-fg: var(--fg);
-  --color-fg-soft: var(--fg-soft);
-  --color-fg-mute: var(--fg-mute);
-  --color-line: var(--line);
-  --color-blue: var(--blue);
-  --color-pink: var(--pink);
-  --color-background: var(--bg);
-  --color-foreground: var(--fg);
-
-  --font-sans: var(--font-archivo);
-
-  --animate-marquee: marquee var(--duration) infinite linear;
-  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
-
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(calc(-100% - var(--gap)));
-    }
-  }
-  @keyframes marquee-vertical {
-    from {
-      transform: translateY(0);
-    }
-    to {
-      transform: translateY(calc(-100% - var(--gap)));
-    }
-  }
-}
-
-:root {
-  --bg: #0a0a0a;
-  --bg-raised: #151515;
-  --fg: #f4f1ec;
-  --fg-soft: rgb(244 241 236 / 0.68);
-  --fg-mute: rgb(244 241 236 / 0.42);
-  --line: rgb(244 241 236 / 0.14);
-  --blue: #007ba7;
-  --pink: #ff2d95;
-  --gutter: clamp(1rem, 3vw, 2.5rem);
-}
-
 @layer base {
-  html {
-    background: var(--bg);
-    color: var(--fg);
-    font-family: var(--font-archivo), system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-    color-scheme: dark;
+  html,
+  body {
+    background: #efe6d6;
+    color: #1d1b19;
+    color-scheme: light;
   }
 
-  body {
-    background: var(--bg);
-    overflow-x: clip;
+  html {
+    font-family: system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
 
   ::selection {
-    background: var(--pink);
-    color: var(--bg);
+    background: #ff2d95;
+    color: #ffffff;
   }
 
   a {
     color: inherit;
     text-decoration: none;
   }
-
-  /* Hide the native cursor only when the custom one is active */
-  html.has-cursor,
-  html.has-cursor * {
-    cursor: none !important;
-  }
-
-  html.is-loading {
-    overflow: hidden;
-  }
 }
 
-@layer utilities {
-  .px-gutter {
-    padding-inline: var(--gutter);
-  }
-
-  /* Condensed heavy caps — the poster voice of the site */
-  .display {
-    font-family: var(--font-archivo), system-ui, sans-serif;
-    font-weight: 800;
-    font-variation-settings: "wdth" 72;
-    text-transform: uppercase;
-    letter-spacing: -0.01em;
-    line-height: 0.86;
-  }
-
-  /* Small supporting text: plain sentence case, a touch heavier */
-  .eyebrow {
-    font-size: 0.8125rem;
-    font-weight: 500;
-    letter-spacing: 0.005em;
-    line-height: 1.35;
-  }
-
-  .link-roll {
-    display: inline-flex;
-    flex-direction: column;
-    height: 1.35em;
-    overflow: hidden;
-    line-height: 1.35;
-  }
-  .link-roll > span {
-    transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-  .link-roll:hover > span,
-  .link-roll:focus-visible > span {
-    transform: translateY(-100%);
-  }
-
-  /* Underline that draws in from the left on hover */
-  .link-draw {
-    background-image: linear-gradient(currentColor, currentColor);
-    background-size: 0% 2px;
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    transition: background-size 0.5s cubic-bezier(0.65, 0, 0.35, 1);
-  }
-  .link-draw:hover,
-  .link-draw:focus-visible {
-    background-size: 100% 2px;
-  }
+/*
+ * No visible scrollbar: the train is the scroll indicator. Scrolling still works
+ * (wheel, touch, keys). Set on both html and body because some browsers draw the
+ * page scrollbar from one and some from the other.
+ */
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
-/* Film grain on top of everything, very faint */
-.grain {
-  pointer-events: none;
-  position: fixed;
-  inset: -50%;
-  z-index: 90;
-  opacity: 0.06;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  animation: grain 1.2s steps(6) infinite;
+/* Paper fibres over the 3D scene, so it reads as drawn on paper */
+.paper-grain {
+  opacity: 0.2;
+  mix-blend-mode: multiply;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.4  0 0 0 0 0.33  0 0 0 0.22 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='900'><filter id='c'><feTurbulence type='fractalNoise' baseFrequency='0.006' numOctaves='4' seed='7'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.46  0 0 0 0 0.4  0 0 0 0.16 0'/></filter><rect width='100%' height='100%' filter='url(%23c)'/></svg>");
 }
 
-@keyframes scrollcue {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(200%); }
+/* Header pieces: a torn paper name tag and sticky notes */
+.paper-tag {
+  background: #fbf7ef;
+  box-shadow: 0 2px 0 rgba(29, 27, 25, 0.12), 0 6px 14px -6px rgba(29, 27, 25, 0.35);
+  clip-path: polygon(0 6%, 6% 0, 18% 5%, 31% 0, 47% 4%, 62% 0, 78% 5%, 92% 0, 100% 7%, 98% 50%, 100% 93%, 90% 100%, 74% 96%, 58% 100%, 41% 95%, 25% 100%, 10% 96%, 0 100%, 2% 50%);
 }
-
-@keyframes grain {
-  0% { transform: translate(0, 0); }
-  20% { transform: translate(-3%, 2%); }
-  40% { transform: translate(2%, -4%); }
-  60% { transform: translate(-4%, 1%); }
-  80% { transform: translate(3%, 3%); }
-  100% { transform: translate(0, 0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .grain {
-    animation: none;
-  }
-  .animate-marquee {
-    animation-duration: 200s !important;
-  }
+.sticky-note {
+  box-shadow: 0 1px 0 rgba(29, 27, 25, 0.1), 0 8px 12px -8px rgba(29, 27, 25, 0.45);
+  border-bottom-right-radius: 14px 4px;
 }

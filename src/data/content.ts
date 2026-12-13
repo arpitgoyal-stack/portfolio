@@ -2,29 +2,17 @@
 
 export const profile = {
   name: "Arpit Goyal",
-  firstName: "Arpit",
-  lastName: "Goyal",
   role: "Software Developer",
-  location: "Agra, India",
-  timezone: "Asia/Kolkata",
   email: "arpitgoyal841@gmail.com",
   resume: "/arpit-goyal-resume.pdf",
   coverLetter: "/arpit-goyal-cover-letter.pdf",
-  // Fill these in — links with an empty string are hidden on the site.
-  linkedin: "",
-  github: "",
+  // Links with an empty string are hidden on the site.
+  linkedin: "https://www.linkedin.com/in/arpit-goyal-04487b226/",
+  github: "https://github.com/arpitgoyal-stack",
 };
 
 export const intro =
-  "I'm a software developer at HomeLane. For the last two and a half years I've built the screens people use to plan their homes — the forms, the flows, the pages that load before anyone decides to stay. I care about the boring numbers: drop-off, load time, cost per lead. Those are the ones that move.";
-
-// The four colour tiles in the About section.
-export const facts = [
-  { small: "Based in", big: "Agra" },
-  { small: "B.Tech, CSE", big: "Class of '24" },
-  { small: "Also builds for", big: "Android" },
-  { small: "Side projects", big: "2 live" },
-];
+  "I'm a software developer at HomeLane. I build fast, conversion-focused web products — lead funnels, payment flows, AI tools, even an Android app. I care about the boring numbers: drop-off, load time, cost per lead. One form field cut ₹75 lakh of ad spend; a rebuild took homelane.com from 40 to 90+ on Lighthouse.";
 
 export const numbers = [
   {
@@ -36,7 +24,6 @@ export const numbers = [
   },
   {
     value: 90,
-    start: 40,
     suffix: "+",
     label: "Lighthouse score",
     note: "homelane.com, up from 40. WebP, lazy loading, code splitting, CLS fixes.",
@@ -64,8 +51,6 @@ export type Project = {
   summary: string;
   detail: string[];
   stack: string[];
-  visual: "orbit" | "plan" | "gauge" | "tiles" | "phone";
-  tone: string;
   href?: string;
 };
 
@@ -79,12 +64,10 @@ export const projects: Project[] = [
       "A homeowner answers a few questions about their space. Supernova turns those answers into a personalised design summary — and quietly drives a steady flow of qualified leads and design appointments.",
     detail: [
       "Developed and own the complete frontend",
-      "Multi-step forms with Redux state + OTP verification",
-      "A/B tests on its pages, WebEngage and Clarity across the funnel",
+      "Client answers → personalised design summary + qualified leads",
+      "Ran A/B tests on its pages",
     ],
     stack: ["Next.js", "Redux", "REST", "WebEngage", "Clarity"],
-    visual: "orbit",
-    tone: "#ff2d95",
     href: "https://supernova.homelane.com",
   },
   {
@@ -97,11 +80,9 @@ export const projects: Project[] = [
     detail: [
       "Led the frontend end to end",
       "Upload → scan → personalised plan flow",
-      "First-touch traffic attribution for every lead",
+      "WebEngage + Clarity tracking with first-touch attribution",
     ],
     stack: ["React", "Next.js", "Redux", "OTP", "Analytics"],
-    visual: "plan",
-    tone: "#007ba7",
     href: "https://www.homelane.com/vastu",
   },
   {
@@ -117,25 +98,21 @@ export const projects: Project[] = [
       "Strapi templates — the company no longer pays for Unbounce",
     ],
     stack: ["Next.js", "Strapi", "Core Web Vitals", "Sass"],
-    visual: "gauge",
-    tone: "#151515",
     href: "https://www.homelane.com",
   },
   {
     index: "04",
     name: "MakeMyBath",
-    kind: "Group brand storefront",
+    kind: "Bathroom storefront",
     role: "UI + payments",
     summary:
-      "The UI and the end-to-end payment gateway flow for a HomeLane group brand that closed ₹1 Cr+ in a single quarter.",
+      "I delivered the UI and the end-to-end payment gateway flow for MakeMyBath — and it closed ₹1 Cr+ in a single quarter.",
     detail: [
       "UI build and frontend integrations",
       "Payment gateway, end to end",
       "Fixed a third-party gateway hiding the payment CTA",
     ],
     stack: ["Next.js", "Payments", "Tailwind", "REST APIs"],
-    visual: "tiles",
-    tone: "#f4f1ec",
     href: "https://www.makemybath.com",
   },
   {
@@ -151,39 +128,6 @@ export const projects: Project[] = [
       "WebEngage events wired in",
     ],
     stack: ["Kotlin", "Android", "REST APIs", "WebEngage"],
-    visual: "phone",
-    tone: "#007ba7",
-  },
-];
-
-export const shipped = [
-  {
-    what: "Swapped the PIN code field for a city dropdown",
-    result: "Fewer drop-offs, more leads, ₹75L saved in ad spend",
-  },
-  {
-    what: "Rebuilt how homelane.com loads",
-    result: "Lighthouse 40 → 90+",
-  },
-  {
-    what: "Redesigned the complete pre-appointment flow",
-    result: "A significant increase in leads",
-  },
-  {
-    what: "Moved 30+ Unbounce pages into one Strapi template",
-    result: "Marketing edits without code — and no more Unbounce bill",
-  },
-  {
-    what: "Built Echo, a Kotlin Android app for sales teams",
-    result: "Call recordings and in-person meetings as in-app transcripts",
-  },
-  {
-    what: "Added first-touch tracking across 3 web products",
-    result: "Every lead knows where it came from",
-  },
-  {
-    what: "Fixed a gateway hiding the pay button and a stuck OTP screen",
-    result: "Payments and leads kept flowing",
   },
 ];
 
@@ -192,11 +136,8 @@ export type SideProject = {
   name: string;
   kind: string;
   url: string;
-  host: string;
   stack: string[];
   line: string;
-  points: string[];
-  demo: "vitals" | "form";
 };
 
 export const sideProjects: SideProject[] = [
@@ -204,29 +145,15 @@ export const sideProjects: SideProject[] = [
     name: "VitalsWatch",
     kind: "Website performance monitor",
     url: "https://vitalswatch-coral.vercel.app/",
-    host: "vitalswatch-coral.vercel.app",
     stack: ["Next.js", "TypeScript", "PostgreSQL (Neon)", "Vercel Cron", "PageSpeed Insights API"],
     line: "Runs daily Lighthouse audits and tracks real-user Core Web Vitals (LCP, INP, CLS) — then points at the release that made your site slow.",
-    points: [
-      "Links each slowdown to its release and sends email alerts",
-      "Suggests copy-paste fixes for what Lighthouse finds",
-      "37 unit + 16 E2E tests",
-    ],
-    demo: "vitals",
   },
   {
     name: "FormFlow",
     kind: "Multi-step form builder",
     url: "https://formflow-app-six.vercel.app/",
-    host: "formflow-app-six.vercel.app",
     stack: ["Next.js", "TypeScript", "PostgreSQL (Neon)", "Drizzle ORM", "Better Auth", "Vitest", "Playwright"],
     line: "Drag-and-drop form builder with undo/redo, autosave and a shared branching engine — plus drop-off funnels to see where people quit.",
-    points: [
-      "Drop-off funnels and UTM attribution",
-      "A one-line embed script for any website",
-      "53 unit + 26 E2E/accessibility tests in CI",
-    ],
-    demo: "form",
   },
 ];
 
@@ -254,24 +181,11 @@ export const stack = [
   },
   {
     group: "Tools",
-    items: ["Lighthouse", "Core Web Vitals", "WebEngage", "Microsoft Clarity", "Vercel"],
+    items: ["Lighthouse", "Core Web Vitals", "WebEngage", "Clarity", "Cursor", "Claude", "Antigravity", "Vercel"],
   },
 ];
 
 export const aiTools = ["Cursor", "Claude", "Google Antigravity"];
-
-export const tickerWords = [
-  "React",
-  "Next.js",
-  "TypeScript",
-  "Redux",
-  "Strapi",
-  "Tailwind",
-  "Core Web Vitals",
-  "PostgreSQL",
-  "Lead funnels",
-  "Kotlin",
-];
 
 export const career = [
   {
