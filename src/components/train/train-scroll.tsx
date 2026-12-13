@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useLenis } from "lenis/react";
 import { STATIONS, ride } from "./stations";
 
@@ -14,8 +14,14 @@ const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) /
  */
 export function TrainScroll() {
   const lenis = useLenis();
+  const track = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // One station = one screen of the scroll track. Measured from the track itself (sized in
+    // vh = the large viewport), not window.innerHeight, which changes on phones as the
+    // address bar hides and would shift every station.
+    const screen = () => (track.current ? track.current.offsetHeight / STATIONS.length : window.innerHeight);
+
     // While a jump (sticky note / key press) is animating the scroll, the train already
     // knows where it's going, so the scroll position must not steer it meanwhile.
     let heading: number | null = null;
@@ -23,7 +29,7 @@ export function TrainScroll() {
 
     const update = () => {
       if (heading !== null) return;
-      const raw = window.scrollY / window.innerHeight;
+      const raw = window.scrollY / screen();
       const i = Math.floor(raw);
       const local = raw - i;
       // scroll only sets where the train should go; it drives there smoothly by itself
@@ -45,7 +51,7 @@ export function TrainScroll() {
         heading = null;
         update();
       };
-      const y = n * window.innerHeight;
+      const y = n * screen();
       if (lenis) lenis.scrollTo(y, { duration: 1.2, force: true, onComplete: done });
       else window.scrollTo({ top: y, behavior: "smooth" });
       // fallback in case the scroll animation is interrupted and never reports back
@@ -61,7 +67,7 @@ export function TrainScroll() {
       if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
       // Space on a focused button/link should press it, not move the train
       if (e.key === " " && el && /^(BUTTON|A)$/.test(el.tagName)) return;
-      const here = heading ?? Math.round(window.scrollY / window.innerHeight);
+      const here = heading ?? Math.round(window.scrollY / screen());
       let next: number | null = null;
       if (["ArrowRight", "ArrowDown", "PageDown"].includes(e.key) || (e.key === " " && !e.shiftKey)) next = here + 1;
       else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key) || (e.key === " " && e.shiftKey)) next = here - 1;
@@ -82,5 +88,5 @@ export function TrainScroll() {
     };
   }, [lenis]);
 
-  return <div aria-hidden style={{ height: `${STATIONS.length * 100}vh` }} />;
+  return <div ref={track} aria-hidden style={{ height: `${STATIONS.length * 100}vh` }} />;
 }
