@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { Birds, Clouds, Scenery, SkyDome, Track } from "./railway";
 import { Station } from "./station";
 import { Train } from "./train";
-import { STATIONS, driveTrain, frameAt, ride, uAt } from "./stations";
+import { COMPACT_W, STATIONS, driveTrain, frameAt, ride, uAt } from "./stations";
 
 const goalPos = new THREE.Vector3();
 const goalLook = new THREE.Vector3();
@@ -32,14 +32,24 @@ function Rig() {
 
   useFrame((_, dt) => {
     const { pos, fwd, side } = frameAt(uAt(ride.p));
-    const back = Math.min(2.3, Math.max(1, 1.5 / (size.width / size.height)));
-    // look at the noticeboard (a little ahead of the engine, behind the platform edge)
-    goalLook.copy(pos).addScaledVector(side, 3).addScaledVector(fwd, 1.4).setY(2.9);
-    goalPos
-      .copy(goalLook)
-      .addScaledVector(side, -12.5 * back)
-      .addScaledVector(fwd, pointer.current.x * 0.9)
-      .setY(4.6 + pointer.current.y * 0.45 + (back - 1) * 2);
+    const aspect = size.width / size.height;
+    if (size.width < COMPACT_W) {
+      // Phone: the board content is a paper card at the top of the screen, so frame the
+      // engine and tender (about 6.5 units wide) and aim above them, which puts the
+      // train in the lower part of the screen, below the card.
+      const dist = Math.min(24, Math.max(12, 6.5 / (0.69 * aspect)));
+      goalLook.copy(pos).addScaledVector(side, 1.2).addScaledVector(fwd, -0.8).setY(1.3 + dist * 0.17);
+      goalPos.copy(goalLook).addScaledVector(side, -dist).setY(goalLook.y + 0.6);
+    } else {
+      const back = Math.min(2.3, Math.max(1, 1.5 / aspect));
+      // look at the noticeboard (a little ahead of the engine, behind the platform edge)
+      goalLook.copy(pos).addScaledVector(side, 3).addScaledVector(fwd, 1.4).setY(2.9);
+      goalPos
+        .copy(goalLook)
+        .addScaledVector(side, -12.5 * back)
+        .addScaledVector(fwd, pointer.current.x * 0.9)
+        .setY(4.6 + pointer.current.y * 0.45 + (back - 1) * 2);
+    }
 
     if (first.current) {
       camera.position.copy(goalPos);
@@ -90,6 +100,7 @@ function Warmup() {
 /** Warm afternoon sun with soft shadows, following the camera's focus. */
 function Sun() {
   const light = useRef<THREE.DirectionalLight>(null);
+  const shadowSize = useThree((s) => (s.size.width < COMPACT_W ? 1024 : 2048));
   const toSun = new THREE.Vector3(-11, 10, 9); // late afternoon: lower sun, longer shadows
   useFrame(() => {
     const l = light.current;
@@ -104,7 +115,7 @@ function Sun() {
       color="#ffe2b8"
       intensity={2.3}
       castShadow
-      shadow-mapSize={[2048, 2048]}
+      shadow-mapSize={[shadowSize, shadowSize]}
       shadow-bias={-0.0005}
       shadow-normalBias={0.04}
       shadow-radius={4}
@@ -123,7 +134,8 @@ export default function TrainScene() {
   return (
     <Canvas
       shadows
-      dpr={[1, 1.75]}
+      // phones already have dense screens; cap the pixel ratio there to keep the ride smooth
+      dpr={typeof window !== "undefined" && window.innerWidth < COMPACT_W ? [1, 1.5] : [1, 1.75]}
       camera={{ fov: 38, near: 0.1, far: 400 }}
       gl={{ antialias: true }}
       flat

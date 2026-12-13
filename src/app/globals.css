@@ -1,6 +1,19 @@
 @import "tailwindcss";
 @import "lenis/dist/lenis.css";
 
+/* The 3D boards' fonts, also used by the phone card so both look the same */
+@font-face {
+  font-family: "Anton";
+  src: url("/fonts/Anton-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/Archivo-Medium.woff") format("woff");
+  font-weight: 500;
+  font-display: swap;
+}
+
 @layer base {
   html,
   body {

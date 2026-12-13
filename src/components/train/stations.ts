@@ -66,6 +66,12 @@ export function uAt(p: number) {
   return THREE.MathUtils.lerp(STATION_U[i], STATION_U[i + 1], t);
 }
 
+/**
+ * Below this width (phones in portrait) the 3D noticeboard text would be too small to read,
+ * so the scene frames the train instead and the board content shows as a paper card on top.
+ */
+export const COMPACT_W = 768;
+
 /** Shared state the 3D scene reads every frame (no React re-renders). */
 export const ride = {
   /** Fractional station: where the train actually is (driven smoothly towards target). */

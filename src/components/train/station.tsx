@@ -1,12 +1,12 @@
 "use client";
 
 import { useMemo, useRef } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useThree } from "@react-three/fiber";
 import { RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
 import { BLUE, Hand, INK, Ink, PINK, WOOD, toon, woodTexture } from "@/components/studio/ink";
 import { BOARD_H, BOARD_W, BoardContent, clickable } from "./boards";
-import { STATIONS, STATION_U, frameAt, goToStation, ride } from "./stations";
+import { COMPACT_W, STATIONS, STATION_U, frameAt, goToStation, ride } from "./stations";
 
 const IRON = "#2f5d50"; // the green of old station ironwork
 const CREAM = "#f6efe2";
@@ -330,6 +330,8 @@ export function Station({ index }: { index: number }) {
   }, [index]);
   const textures = useMemo(() => ({ brick: redBrick([6, 1]), top: paving([7, 2]), plank: woodTexture(index + 3) }), [index]);
   const accent = index % 2 ? BLUE : PINK;
+  // on phones the board's content is shown as a readable paper card instead
+  const compact = useThree((s) => s.size.width < COMPACT_W);
 
   useFrame(() => {
     if (g.current) g.current.visible = ride.warm || Math.abs(ride.p - index) < 1.6;
@@ -386,7 +388,7 @@ export function Station({ index }: { index: number }) {
         </group>
 
         {/* noticeboard with this station's content, under its own little roof */}
-        <group position={[-1.6, 0.65, 3.6]} rotation={[0, Math.PI, 0]} scale={BOARD_SCALE}>
+        <group position={[-1.6, 0.65, 3.6]} rotation={[0, Math.PI, 0]} scale={BOARD_SCALE} visible={!compact}>
           {[-BOARD_W / 2 + 0.25, BOARD_W / 2 - 0.25].map((x) => (
             <Ink key={x} color={WOOD} map={textures.plank} position={[x, 1.0, 0.05]} outline={0.02}>
               <boxGeometry args={[0.18, 2.0, 0.18]} />

@@ -11,6 +11,9 @@ export const profile = {
   github: "https://github.com/arpitgoyal-stack",
 };
 
+export const tagline =
+  "I build the parts of a website that decide whether someone stays — pages that load fast, forms people actually finish, and the tracking that proves it.";
+
 export const intro =
   "I'm a software developer at HomeLane. I build fast, conversion-focused web products — lead funnels, payment flows, AI tools, even an Android app. I care about the boring numbers: drop-off, load time, cost per lead. One form field cut ₹75 lakh of ad spend; a rebuild took homelane.com from 40 to 90+ on Lighthouse.";
 

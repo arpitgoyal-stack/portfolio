@@ -1,7 +1,7 @@
 "use client";
 
 import type { ThreeEvent } from "@react-three/fiber";
-import { career, intro, numbers, profile, projects, sideProjects, stack } from "@/data/content";
+import { career, intro, numbers, profile, projects, sideProjects, stack, tagline } from "@/data/content";
 import { BLUE, Hand, INK, PINK } from "@/components/studio/ink";
 import { ANTON_TTF, Copy } from "./text3d";
 import type { StationId } from "./stations";
@@ -78,7 +78,7 @@ export function BoardContent({ id }: { id: StationId }) {
           {`${profile.role} at HomeLane, since Feb 2024.`}
         </Body>
         <Body y={TOP - 1.8} width={WIDTH - 0.4}>
-          I build the parts of a website that decide whether someone stays — pages that load fast, forms people actually finish, and the tracking that proves it.
+          {tagline}
         </Body>
         <Hand size={0.2} color={SOFT} anchorX="left" position={[L, 0.35, 0]}>
           {"scroll to ride the train - next stop: About"}

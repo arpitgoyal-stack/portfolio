@@ -1,7 +1,7 @@
-import { aiTools, career, intro, numbers, profile, projects, sideProjects, stack } from "@/data/content";
+import { aiTools, career, intro, numbers, profile, projects, sideProjects, stack, tagline } from "@/data/content";
 
 /**
- * The whole portfolio as plain text, visually hidden. The studio is drawn in
+ * The whole portfolio as plain text, visually hidden. The train ride is drawn in
  * WebGL, which search engines and screen readers can't read; this can.
  */
 export function HiddenContent() {
@@ -9,10 +9,7 @@ export function HiddenContent() {
     <div className="sr-only">
       <h1>{profile.name}</h1>
       <p>{profile.role} at HomeLane, since Feb 2024.</p>
-      <p>
-        I build the parts of a website that decide whether someone stays — pages that load fast, forms people actually
-        finish, and the tracking that proves it.
-      </p>
+      <p>{tagline}</p>
 
       <section id="about">
         <h2>About</h2>

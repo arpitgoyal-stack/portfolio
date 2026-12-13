@@ -119,7 +119,10 @@ export function PaperLoader() {
         <p className="relative text-3xl font-bold leading-none text-[#1d1b19] tabular-nums">{Math.round(progress)}%</p>
       </div>
       {loaded && !entered ? (
-        <p className="mt-6 animate-pulse text-xl font-bold text-[#1d1b19]">click anywhere to board the train</p>
+        <p className="mt-6 animate-pulse text-xl font-bold text-[#1d1b19]">
+          <span className="pointer-coarse:hidden">click</span>
+          <span className="hidden pointer-coarse:inline">tap</span> anywhere to board the train
+        </p>
       ) : (
         <p className="mt-6 text-lg text-[#6b6259]">warming up the engine…</p>
       )}
